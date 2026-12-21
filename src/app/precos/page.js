@@ -1,7 +1,32 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import {
+  stickerPrices,
+  stickerQuantities,
+  stickerName,
+  shippingCosts,
+  locationTime,
+  imageTreatmentPrices,
+} from '../lib/pricing';
 import { Reveal } from '../components/Reveal';
 import styles from './Precos.module.css';
 
+const categories = Object.keys(stickerPrices);
+const treatmentTiers = ['Até 5 un.', '6 – 10 un.', '11 – 20 un.', '21 – 30 un.', '31 – 40 un.', '41 – 50 un.'];
+
 export default function Precos() {
+  const [activeType, setActiveType] = useState('circular');
+  const [showTotal, setShowTotal] = useState(false);
+
+  const sizes = Object.keys(stickerPrices[activeType]);
+  const allQuantities = Array.from(
+    new Set(sizes.flatMap((size) => stickerQuantities[activeType][size] || []))
+  ).sort((a, b) => a - b);
+
   return (
     <div className={styles.container}>
       <Reveal>
@@ -11,71 +36,125 @@ export default function Precos() {
         </div>
       </Reveal>
 
-      {/* SECTION 1: CUSTOM STICKERS */}
-      <Reveal>
-        <section className={styles.categorySection}>
-          <h2 className={styles.categoryTitle}>Stickers Customizados</h2>
-          <div className={styles.priceGrid}>
-            <div className={styles.imageCard}>
-              <img src="/vinyl-square-rectangular.jpeg" alt="Stickers price per unit (rectangular)" className={styles.precoImage} />
-              <p className={styles.imageCaption}>Figura 1 - Stickers quadrangulares e retangulares.</p>
-            </div>
+      <div className={styles.controlsBar}>
+        <div className={styles.tabs} role="tablist" aria-label="Categorias de produtos">
+          {categories.map((type) => (
+            <button
+              key={type}
+              type="button"
+              role="tab"
+              aria-selected={activeType === type}
+              onClick={() => setActiveType(type)}
+              className={`${styles.tab} ${activeType === type ? styles.tabActive : ''}`}
+            >
+              {stickerName[type]}
+            </button>
+          ))}
+        </div>
 
-            <div className={styles.imageCard}>
-              <img src="/vinyl-custom-circular.jpeg" alt="Stickers price per unit (circular/customizable)" className={styles.precoImage} />
-              <p className={styles.imageCaption}>Figura 2 - Stickers com corte circular/customizado.</p>
-            </div>
+        <div className={styles.modeToggle} role="group" aria-label="Modo de preço">
+          <button
+            type="button"
+            onClick={() => setShowTotal(false)}
+            className={`${styles.modeBtn} ${!showTotal ? styles.modeBtnActive : ''}`}
+          >
+            Por un.
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowTotal(true)}
+            className={`${styles.modeBtn} ${showTotal ? styles.modeBtnActive : ''}`}
+          >
+            Total
+          </button>
+        </div>
+      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.section
+          key={activeType}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.22 }}
+          className={styles.tableCard}
+        >
+          <div className={styles.tableHeader}>
+            <h2 className={styles.categoryTitle}>{stickerName[activeType]}</h2>
+            <Link href={`/payment?type=${encodeURIComponent(activeType)}`} className={styles.orderCta}>
+              Encomendar
+              <ArrowForwardIcon sx={{ fontSize: 15 }} />
+            </Link>
           </div>
-        </section>
-      </Reveal>
 
-      {/* SECTION 2: SPECIALTY STICKERS */}
-      <Reveal>
-        <section className={styles.categorySection}>
-          <h2 className={styles.categoryTitle}>Superfícies de Vidro &amp; Redes Sociais</h2>
-          <div className={styles.priceGrid}>
-            <div className={styles.imageCard}>
-              <img src="/glass-stickers.jpeg" alt="Stickers price per unit (glass)" className={styles.precoImage} />
-              <p className={styles.imageCaption}>Figura 3 - Stickers para vidro quadrangulares.</p>
-            </div>
-
-            <div className={styles.imageCard}>
-              <img src="/InstaStickersPrice.jpeg" alt="Stickers price per unit (instagram)" className={styles.precoImage} />
-              <p className={styles.imageCaption}>Figura 4 - Preço por unidade dos Insta Stickers.</p>
-            </div>
+          <div className={styles.tableWrapper}>
+            <table className={styles.priceTable}>
+              <thead>
+                <tr>
+                  <th>Tamanho (cm)</th>
+                  {allQuantities.map((qty) => (
+                    <th key={qty}>{qty}x</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {sizes.map((size) => {
+                  const qtys = stickerQuantities[activeType][size] || [];
+                  const prices = stickerPrices[activeType][size] || [];
+                  return (
+                    <tr key={size}>
+                      <td>{size}</td>
+                      {allQuantities.map((qty) => {
+                        const idx = qtys.indexOf(qty);
+                        if (idx === -1) return <td key={qty}>—</td>;
+                        const val = showTotal ? prices[idx] * qty : prices[idx];
+                        return (
+                          <td key={qty}>
+                            <Link
+                              href={`/payment?type=${encodeURIComponent(activeType)}&size=${encodeURIComponent(size)}&qty=${qty}`}
+                              className={styles.priceCell}
+                              title="Selecionar na encomenda"
+                            >
+                              {val.toFixed(2)}€
+                            </Link>
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
-        </section>
-      </Reveal>
+        </motion.section>
+      </AnimatePresence>
 
-      {/* SECTION 3: TATTOOS */}
+      {/* Shipping & Image Treatment */}
       <Reveal>
-        <section className={styles.categorySection}>
-          <h2 className={styles.categoryTitle}>Tatuagens Temporárias</h2>
-          <div className={styles.priceGrid}>
-            <div className={styles.imageCard}>
-              <img src="/temporary-tattoos.jpeg" alt="Temporary tattoos" className={styles.precoImage} />
-              <p className={styles.imageCaption}>Figura 5 - Preço por unidade das tatuagens temporárias.</p>
-            </div>
+        <div className={styles.infoGrid}>
+          <div className={styles.miniCard}>
+            <h3>Portes de envio</h3>
+            {Object.entries(shippingCosts).map(([loc, cost]) => (
+              <div key={loc} className={styles.miniRow}>
+                <div>
+                  <strong>{loc}</strong>
+                  <span className={styles.miniSub}>{locationTime[loc]}</span>
+                </div>
+                <span className={styles.miniPrice}>{cost.toFixed(2)}€</span>
+              </div>
+            ))}
           </div>
-        </section>
-      </Reveal>
 
-      {/* SECTION 4: FEES & SHIPPING */}
-      <Reveal>
-        <section className={styles.categorySection}>
-          <h2 className={styles.categoryTitle}>Serviços e Tarifas</h2>
-          <div className={styles.priceGrid}>
-            <div className={styles.imageCard}>
-              <img src="/shippingCosts.jpeg" alt="Shipping costs" className={styles.precoImage} />
-              <p className={styles.imageCaption}>Figura 6 - Portes de envio.</p>
-            </div>
-
-            <div className={styles.imageCard}>
-              <img src="/treatment-prices.jpeg" alt="Treatment prices" className={styles.precoImage} />
-              <p className={styles.imageCaption}>Figura 7 - Preço do tratamento de imagem.</p>
-            </div>
+          <div className={styles.miniCard}>
+            <h3>Tratamento de imagem</h3>
+            {imageTreatmentPrices.map((price, idx) => (
+              <div key={idx} className={styles.miniRow}>
+                <span>{treatmentTiers[idx]}</span>
+                <span className={styles.miniPrice}>+{price.toFixed(2)}€</span>
+              </div>
+            ))}
           </div>
-        </section>
+        </div>
       </Reveal>
 
       {/* DELIVERY NOTICE */}

@@ -6,7 +6,7 @@
 
 .header {
   text-align: center;
-  margin-bottom: 48px;
+  margin-bottom: 36px;
 }
 
 .kicker {
@@ -27,32 +27,76 @@
   margin: 0;
 }
 
+.searchWrap {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #71717a;
+  display: inline-flex;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 14px 18px 14px 46px;
+  border-radius: 999px;
+  border: 1px solid #e4e4e7;
+  background-color: #ffffff;
+  color: #0a0a0b;
+  font-size: 0.96rem;
+  outline: none;
+  box-shadow: 0 4px 16px rgba(10, 10, 11, 0.03);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchInput:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+}
+
 .faqSection {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
 }
 
 .questionBlock {
   background-color: #ffffff;
   border: 1px solid #e4e4e7;
   border-radius: 20px;
-  padding: 30px 32px;
+  overflow: hidden;
   box-shadow: 0 4px 20px rgba(10, 10, 11, 0.03);
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-.questionBlock:hover {
-  transform: translateY(-2px);
-  border-color: #d4d4d8;
+.questionBlockOpen {
+  border-color: #0a0a0b;
   box-shadow: 0 12px 30px rgba(10, 10, 11, 0.06);
+}
+
+.questionTrigger {
+  width: 100%;
+  padding: 24px 28px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
 }
 
 .questionHeader {
   display: flex;
   align-items: baseline;
   gap: 14px;
-  margin-bottom: 12px;
 }
 
 .questionIndex {
@@ -65,10 +109,43 @@
 }
 
 .question {
-  font-size: 1.3rem;
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  font-size: 1.2rem;
   font-weight: 700;
   color: #0a0a0b;
   margin: 0;
+}
+
+.chevron {
+  color: #0a0a0b;
+  font-size: 1.4rem;
+  line-height: 1;
+  font-weight: 400;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background-color: #f4f4f5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.questionBlockOpen .chevron {
+  background-color: #0a0a0b;
+  color: #4ade80;
+  transform: rotate(45deg);
+}
+
+.answerWrap {
+  overflow: hidden;
+}
+
+.answerInner {
+  padding: 0 28px 26px 28px;
+  border-top: 1px solid #f4f4f5;
+  padding-top: 18px;
 }
 
 .answer {
@@ -168,13 +245,26 @@
   font-size: 0.9rem;
 }
 
+.emptyState {
+  text-align: center;
+  padding: 40px 20px;
+  color: #71717a;
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 20px;
+}
+
 @media (max-width: 640px) {
   .container {
     padding: 40px 16px 24px;
   }
 
-  .questionBlock {
-    padding: 22px 20px;
+  .questionTrigger {
+    padding: 20px 18px;
+  }
+
+  .answerInner {
+    padding: 16px 18px 22px;
   }
 
   .tattooList {

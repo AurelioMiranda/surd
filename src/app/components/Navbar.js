@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { CART_EVENT, getStoredCartCount } from '../lib/cart';
 import {
   Drawer,
   Box,
@@ -33,7 +34,21 @@ const navLinks = [
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
   const pathname = usePathname();
+
+  useEffect(() => {
+    setCartCount(getStoredCartCount());
+    const handleUpdate = (e) => {
+      setCartCount(typeof e?.detail?.count === 'number' ? e.detail.count : getStoredCartCount());
+    };
+    window.addEventListener(CART_EVENT, handleUpdate);
+    window.addEventListener('storage', handleUpdate);
+    return () => {
+      window.removeEventListener(CART_EVENT, handleUpdate);
+      window.removeEventListener('storage', handleUpdate);
+    };
+  }, []);
 
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
 
@@ -90,6 +105,7 @@ const Navbar = () => {
           <Link href="/payment" className={styles.cartButton} aria-label="Comprar">
             <ShoppingCartIcon sx={{ fontSize: 17 }} />
             <span className={styles.cartLabel}>Comprar</span>
+            {cartCount > 0 && <span className={styles.cartBadge}>{cartCount}</span>}
           </Link>
         </div>
       </div>

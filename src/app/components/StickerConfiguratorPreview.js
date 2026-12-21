@@ -181,7 +181,10 @@ export default function StickerConfiguratorPreview() {
             </div>
           </div>
 
-          <Link href="/payment" className={styles.summaryCta}>
+          <Link
+            href={`/payment?type=${encodeURIComponent(selectedType)}&size=${encodeURIComponent(selectedSize)}&qty=${selectedQty}&treatment=${treatment ? '1' : '0'}`}
+            className={styles.summaryCta}
+          >
             Compre já
             <ArrowForwardIcon sx={{ fontSize: 18 }} />
           </Link>

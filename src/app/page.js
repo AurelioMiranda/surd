@@ -5,7 +5,9 @@ import 'slick-carousel/slick/slick-theme.css';
 import React, { useEffect, useState } from 'react';
 import Slider from 'react-slick';
 import HeroSection from './components/HeroSection';
+import MarqueeStrip from './components/MarqueeStrip';
 import StickerConfiguratorPreview from './components/StickerConfiguratorPreview';
+import StickerGallery from './components/StickerGallery';
 import { Reveal } from './components/Reveal';
 import styles from './Home.module.css';
 
@@ -30,6 +32,8 @@ export default function HomePage() {
   return (
     <div className={styles.container}>
       <HeroSection />
+
+      <MarqueeStrip />
 
       <Reveal delay={0.05}>
         <StickerConfiguratorPreview />
@@ -81,6 +85,10 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+      </Reveal>
+
+      <Reveal>
+        <StickerGallery />
       </Reveal>
 
       <div className={styles.infoGrid}>

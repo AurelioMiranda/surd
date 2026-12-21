@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { readStoredCart, writeStoredCart } from '../lib/cart';
 import styles from './Payment.module.css';
 import ImageUpload from './ImageUpload';
 import PhoneInput from 'react-phone-number-input'
@@ -211,6 +212,47 @@ export default function Payment() {
 
   const [open, setOpen] = useState(false);
   const notify = () => toast.success("Produto adicionado ao carrinho com sucesso!");
+
+  // Hydrate cart from localStorage and prefill configurator selections from URL query params
+  useEffect(() => {
+    const stored = readStoredCart();
+    if (stored.length > 0) {
+      setProducts(stored);
+    }
+
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const qType = params.get('type');
+      const qSize = params.get('size');
+      const qQty = params.get('qty');
+      const qTreatment = params.get('treatment');
+
+      if (qType && stickerPrices[qType]) {
+        setStickerType(qType);
+        const validSizes = Object.keys(stickerPrices[qType]);
+        const resolvedSize = qSize && validSizes.includes(qSize) ? qSize : '';
+        if (resolvedSize) {
+          setSize(resolvedSize);
+          const validQtys = stickerQuantities[qType][resolvedSize] || [];
+          const parsedQty = parseInt(qQty || '', 10);
+          if (!Number.isNaN(parsedQty) && validQtys.includes(parsedQty)) {
+            setQuantity(parsedQty);
+          } else if (validQtys.length > 0) {
+            setQuantity(validQtys[0]);
+          }
+        }
+        if (qTreatment === '1' && qType !== 'instaStickers') {
+          setImageTreatment(true);
+        }
+        setStep(1);
+      }
+    }
+  }, []);
+
+  // Persist cart items to localStorage and notify navbar badge
+  useEffect(() => {
+    writeStoredCart(products);
+  }, [products]);
 
   const handleIconClick = () => {
     setShowImage(true);
@@ -728,7 +770,7 @@ export default function Payment() {
                 <label className={styles.label_001}>
                   Design
                 </label>
-                <ImageUpload onUpload={setImageFile} />
+                <ImageUpload onUpload={setImageFile} defaultShape={stickerType} />
               </div>
             }
             {(stickerType == 'instaStickers') &&
