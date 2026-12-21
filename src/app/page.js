@@ -1,8 +1,12 @@
 'use client';
+
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import React, { useEffect, useState } from 'react';
 import Slider from 'react-slick';
+import HeroSection from './components/HeroSection';
+import StickerConfiguratorPreview from './components/StickerConfiguratorPreview';
+import { Reveal } from './components/Reveal';
 import styles from './Home.module.css';
 
 export default function HomePage() {
@@ -19,41 +23,33 @@ export default function HomePage() {
     slidesToShow: 1,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 3000,
+    autoplaySpeed: 3200,
     arrows: true,
   };
 
-  if (!isClient) {
-    return null;
-  }
-
   return (
-    <>
-      <img maw={240} width="100%" height="25"
-        src="SURD-banner-fixed.png"
-        alt="SURD Banner" className='banner-img-desktop'
-        role="banner"
-      />
+    <div className={styles.container}>
+      <HeroSection />
 
-      <div className={styles.container} style={{ marginTop: '1rem' }}>
-        <section className={styles.oqueESurd}>
-          <h1>O que é a SURD?</h1>
-          <p>
-            A SURD é uma startup portuguesa que comercializa stickers e tatuagens completamente personalizados por si, de alta qualidade e de forma sustentável.
-            Connosco vai poder personalizar TUDO! O seu produto terá o seu design ou caso não tenha um, nós criamo-lo por si, só tem de nos dizer o que deseja!
-          </p>
-        </section>
+      <Reveal delay={0.05}>
+        <StickerConfiguratorPreview />
+      </Reveal>
 
-        {/* --- SPLIT SCREEN SECTION START --- */}
+      {/* --- SPLIT SCREEN SECTION START --- */}
+      <Reveal>
         <section className={styles.weeklyStickers}>
           <div className={styles.splitContent}>
-
             {/* Left Column: Text */}
             <div className={styles.textColumn}>
+              <span className={styles.sectionKicker}>Drop semanal</span>
               <h2>Stickers da Semana</h2>
               <p className={styles.belowCarousel}>
                 Para comprar este tipo de artigo entre em contacto connosco através do nosso instagram{' '}
-                <a href="https://www.instagram.com/surd.pt/" target="_blank" rel="noopener noreferrer">
+                <a
+                  href="https://www.instagram.com/surd.pt/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   @surd.pt
                 </a>.
               </p>
@@ -62,53 +58,75 @@ export default function HomePage() {
             {/* Right Column: Carousel */}
             <div className={styles.carouselColumn}>
               <div className={styles.carouselColumnInner}>
-                <Slider {...settings}>
-                  <div><img className={styles.slideImg} src="/weekly/28d10m/6.png" alt="Carousel Image 5" /></div>
-                  <div><img className={styles.slideImg} src="/weekly/28d10m/5.png" alt="Carousel Image 4" /></div>
-                  <div><img className={styles.slideImg} src="/weekly/28d10m/2.png" alt="Carousel Image 1" /></div>
-                  <div><img className={styles.slideImg} src="/weekly/28d10m/3.png" alt="Carousel Image 2" /></div>
-                  <div><img className={styles.slideImg} src="/weekly/28d10m/4.png" alt="Carousel Image 3" /></div>
-                </Slider>
+                {isClient && (
+                  <Slider {...settings}>
+                    <div>
+                      <img className={styles.slideImg} src="/weekly/28d10m/6.png" alt="Carousel Image 5" />
+                    </div>
+                    <div>
+                      <img className={styles.slideImg} src="/weekly/28d10m/5.png" alt="Carousel Image 4" />
+                    </div>
+                    <div>
+                      <img className={styles.slideImg} src="/weekly/28d10m/2.png" alt="Carousel Image 1" />
+                    </div>
+                    <div>
+                      <img className={styles.slideImg} src="/weekly/28d10m/3.png" alt="Carousel Image 2" />
+                    </div>
+                    <div>
+                      <img className={styles.slideImg} src="/weekly/28d10m/4.png" alt="Carousel Image 3" />
+                    </div>
+                  </Slider>
+                )}
               </div>
             </div>
-
           </div>
         </section>
+      </Reveal>
 
-        <section className={styles.equipe}>
-          <h2>A nossa equipa</h2>
-          <p>
-            A SURD é composta por diversos elementos, das mais diversas áreas de especialização, estando todos comprometidos com um único objetivo,
-            entregar ao cliente o produto certo, na quantidade certa, com a melhor qualidade possível, a um preço justo e no menor tempo possível.
-          </p>
-        </section>
+      <div className={styles.infoGrid}>
+        <Reveal delay={0.04}>
+          <section className={styles.infoCard} style={{ height: '100%' }}>
+            <h2>A nossa equipa</h2>
+            <p>
+              A SURD é composta por diversos elementos, das mais diversas áreas de especialização, estando todos comprometidos com um único objetivo,
+              entregar ao cliente o produto certo, na quantidade certa, com a melhor qualidade possível, a um preço justo e no menor tempo possível.
+            </p>
+          </section>
+        </Reveal>
 
-        <section className={styles.valores}>
-          <h2>Os nossos valores</h2>
-          <p>
-            Nós acreditamos na criatividade, na arte e na sustentabilidade. Queremos que cada pessoa tenha liberdade de expressar o seu estilo de forma acessível e única.
-            Comprometemo-nos a trabalhar apenas com empresas que tenham objetivos sustentáveis no curto e médio prazo. Predispomo-nos a, sempre que assim necessitarmos, adquirir as tecnologias mais sustentáveis existentes no mercado, a utilizar materiais eco-friendly na produção dos stickers, como o papel reciclado ou o vinil biodegradável, reduzindo o impacto ambiental.
-          </p>
-          <p>
-            Implementamos práticas de produção eficientes para minimizar o desperdício de materiais e energia e utilizamos embalagens sustentáveis, preferencialmente feitas de materiais reciclados ou biodegradáveis.
-          </p>
-        </section>
-
-        <section className={styles.sustentabilidade}>
-          <h3>Compromisso com a Sustentabilidade</h3>
-          <ul>
-            <li>A utilização de materiais como papel reciclado ou vinil biodegradável.</li>
-            <li>Práticas de produção eficientes, reduzindo o desperdício.</li>
-            <li>Embalagens sustentáveis feitas de materiais reciclados ou biodegradáveis.</li>
-          </ul>
-        </section>
+        <Reveal delay={0.1}>
+          <section className={styles.infoCard} style={{ height: '100%' }}>
+            <h2>Os nossos valores</h2>
+            <p>
+              Nós acreditamos na criatividade, na arte e na sustentabilidade. Queremos que cada pessoa tenha liberdade de expressar o seu estilo de forma acessível e única.
+              Comprometemo-nos a trabalhar apenas com empresas que tenham objetivos sustentáveis no curto e médio prazo. Predispomo-nos a, sempre que assim necessitarmos, adquirir as tecnologias mais sustentáveis existentes no mercado, a utilizar materiais eco-friendly na produção dos stickers, como o papel reciclado ou o vinil biodegradável, reduzindo o impacto ambiental.
+            </p>
+            <p>
+              Implementamos práticas de produção eficientes para minimizar o desperdício de materiais e energia e utilizamos embalagens sustentáveis, preferencialmente feitas de materiais reciclados ou biodegradáveis.
+            </p>
+          </section>
+        </Reveal>
       </div>
 
-      <img maw={240} width="100%" height="25"
-        src="SURD-banner-fixed.png"
-        alt="SURD Banner" className='banner-img-desktop'
-        role="banner"
-      />
-    </>
-  )
+      <Reveal>
+        <section className={styles.sustentabilidade}>
+          <h3>Compromisso com a Sustentabilidade</h3>
+          <ul className={styles.sustainList}>
+            <li className={styles.sustainItem}>
+              <span className={styles.sustainIndex}>01</span>
+              <span>A utilização de materiais como papel reciclado ou vinil biodegradável.</span>
+            </li>
+            <li className={styles.sustainItem}>
+              <span className={styles.sustainIndex}>02</span>
+              <span>Práticas de produção eficientes, reduzindo o desperdício.</span>
+            </li>
+            <li className={styles.sustainItem}>
+              <span className={styles.sustainIndex}>03</span>
+              <span>Embalagens sustentáveis feitas de materiais reciclados ou biodegradáveis.</span>
+            </li>
+          </ul>
+        </section>
+      </Reveal>
+    </div>
+  );
 }

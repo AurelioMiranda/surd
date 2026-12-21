@@ -1,140 +1,200 @@
-// components/Navbar.js
-"use client"; // Add this to mark the component as a Client Component
+'use client';
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { Drawer, Box, List, ListItem, ListItemButton, ListItemText, ListItemIcon, Divider } from '@mui/material';
+import {
+  Drawer,
+  Box,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemText,
+  ListItemIcon,
+  Divider,
+} from '@mui/material';
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import HomeIcon from '@mui/icons-material/Home';
 import ContactMailIcon from '@mui/icons-material/ContactMail';
 import HelpIcon from '@mui/icons-material/Help';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import NoteIcon from '@mui/icons-material/Note';
+import MenuIcon from '@mui/icons-material/Menu';
+import CloseIcon from '@mui/icons-material/Close';
 import styles from './Navbar.module.css';
 
+const navLinks = [
+  { href: '/materials', label: 'Materiais' },
+  { href: '/precos', label: 'Preços' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/contacto', label: 'Contacto' },
+];
+
 const Navbar = () => {
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
 
-    // Toggle the menu open/close state
-    const toggleMenu = () => {
-        setIsMenuOpen(!isMenuOpen);
-    };
+  const toggleMenu = () => setIsMenuOpen((prev) => !prev);
 
-    return (
-        <nav className={styles.nav} role="navigation">
-            <div>
-                <div style={{ width: 'fit-content', height: 'fit-content' }} className={styles.extensionLinks}>
-                    <Link href="/materials">Materiais</Link>
-                    <Link href="/precos">Preços</Link>
-                    <Link href="/faq">FAQ</Link>
-                    <Link href="/contacto">Contacto</Link>
-                </div>
+  return (
+    <nav className={styles.nav} role="navigation">
+      <div className={styles.inner}>
+        {/* Left: Desktop links / Mobile menu trigger */}
+        <div className={styles.leftSection}>
+          <div className={styles.extensionLinks}>
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`${styles.navLink} ${
+                  pathname === link.href ? styles.navLinkActive : ''
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
 
-                {/* Burger Menu for smaller screens */}
-                <div style={{ display: 'none' }} className={styles.smallMenu}>
-                    <button onClick={toggleMenu}>
-                        {/* Conditionally show either menu or close icon */}
-                        <span className="material-symbols-outlined" style={{ fontSize: '1.9rem', color: 'black' }}>
-                            {isMenuOpen ? 'close' : 'menu'}
-                        </span>
-                    </button>
-                </div>
+          <div className={styles.smallMenu}>
+            <button
+              onClick={toggleMenu}
+              className={styles.menuButton}
+              aria-label="Abrir menu"
+            >
+              {isMenuOpen ? (
+                <CloseIcon fontSize="small" />
+              ) : (
+                <MenuIcon fontSize="small" />
+              )}
+            </button>
+          </div>
+        </div>
 
-                <div>
-                    <a href="/">
-                        <Image
-                            src="/surdlogo.png"
-                            alt="SURD Logo"
-                            width={44}
-                            height={50}
-                        />
-                    </a>
-                </div>
+        {/* Center: Logo */}
+        <div>
+          <Link href="/" className={styles.logoLink}>
+            <Image
+              src="/surdlogo.png"
+              alt="SURD Logo"
+              width={36}
+              height={40}
+              style={{ objectFit: 'contain' }}
+              priority
+            />
+          </Link>
+        </div>
 
-                <div style={{ justifyContent: 'flex-end' }}>
-                    {
-                        //<span class="material-symbols-outlined" style={{ fontSize: '1.9rem', color: 'black' }}>search</span>
-                    }
-                    <a href='/payment'>
-                        <span className="material-symbols-outlined" style={{ fontSize: '1.9rem', color: 'black', marginLeft: '10px' }}>shopping_cart</span>
-                    </a>
-                </div>
-            </div>
-            {/* Dropdown Links */}
-            <Drawer anchor="left" open={isMenuOpen} onClose={() => setIsMenuOpen(false)}>
-                <Box sx={{ width: 250, paddingTop: 2 }} role="presentation" onClick={() => setIsMenuOpen(false)}>
-                    {/* Header Section */}
-                    <Box sx={{ padding: '16px', textAlign: 'center', marginBottom: 2 }}>
-                        <h3>Menu</h3>
-                    </Box>
+        {/* Right: Cart CTA */}
+        <div className={styles.rightSection}>
+          <Link href="/payment" className={styles.cartButton} aria-label="Comprar">
+            <ShoppingCartIcon sx={{ fontSize: 17 }} />
+            <span className={styles.cartLabel}>Comprar</span>
+          </Link>
+        </div>
+      </div>
 
-                    <List>
-                        <ListItem>
-                            <ListItemButton component={Link} href="/">
-                                <ListItemIcon>
-                                    <HomeIcon />
-                                </ListItemIcon>
-                                <ListItemText primary="Início" />
-                            </ListItemButton>
-                        </ListItem>
+      {/* Mobile Drawer */}
+      <Drawer
+        anchor="left"
+        open={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+        PaperProps={{
+          sx: {
+            width: 280,
+            backgroundColor: '#fafafa',
+            borderRight: '1px solid #e4e4e7',
+          },
+        }}
+      >
+        <Box
+          sx={{ paddingTop: 2 }}
+          role="presentation"
+          onClick={() => setIsMenuOpen(false)}
+        >
+          <Box
+            sx={{
+              padding: '16px 24px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+            }}
+          >
+            <h3
+              style={{
+                margin: 0,
+                fontFamily: 'var(--font-space-grotesk), sans-serif',
+                fontWeight: 700,
+                fontSize: '1.1rem',
+              }}
+            >
+              Menu
+            </h3>
+            <CloseIcon sx={{ fontSize: 20, color: '#52525b' }} />
+          </Box>
 
-                        <Divider sx={{ marginY: 2 }} />
+          <Divider sx={{ borderColor: '#e4e4e7', mb: 1 }} />
 
-                        <ListItem>
-                            <ListItemButton component={Link} href="/materials">
-                                <ListItemIcon>
-                                    <NoteIcon />
-                                </ListItemIcon>
-                                <ListItemText primary="Materiais" />
-                            </ListItemButton>
-                        </ListItem>
+          <List sx={{ px: 1 }}>
+            {[
+              { href: '/', label: 'Início', icon: <HomeIcon fontSize="small" /> },
+              { href: '/materials', label: 'Materiais', icon: <NoteIcon fontSize="small" /> },
+              { href: '/precos', label: 'Preços', icon: <AttachMoneyIcon fontSize="small" /> },
+              { href: '/faq', label: 'FAQ', icon: <HelpIcon fontSize="small" /> },
+              { href: '/contacto', label: 'Contacto', icon: <ContactMailIcon fontSize="small" /> },
+            ].map((item) => (
+              <ListItem key={item.href} disablePadding sx={{ mb: 0.5 }}>
+                <ListItemButton
+                  component={Link}
+                  href={item.href}
+                  selected={pathname === item.href}
+                  sx={{
+                    borderRadius: '10px',
+                    '&.Mui-selected': {
+                      backgroundColor: 'rgba(22, 163, 74, 0.1)',
+                      color: '#0a0a0b',
+                    },
+                  }}
+                >
+                  <ListItemIcon sx={{ minWidth: 38, color: '#0a0a0b' }}>
+                    {item.icon}
+                  </ListItemIcon>
+                  <ListItemText
+                    primary={item.label}
+                    primaryTypographyProps={{ fontWeight: 600, fontSize: '0.95rem' }}
+                  />
+                </ListItemButton>
+              </ListItem>
+            ))}
+          </List>
 
-                        <ListItem>
-                            <ListItemButton component={Link} href="/faq">
-                                <ListItemIcon>
-                                    <HelpIcon />
-                                </ListItemIcon>
-                                <ListItemText primary="FAQ" />
-                            </ListItemButton>
-                        </ListItem>
+          <Divider sx={{ borderColor: '#e4e4e7', my: 1.5 }} />
 
-                        <ListItem>
-                            <ListItemButton component={Link} href="/contacto">
-                                <ListItemIcon>
-                                    <ContactMailIcon />
-                                </ListItemIcon>
-                                <ListItemText primary="Contacto" />
-                            </ListItemButton>
-                        </ListItem>
-
-                        <Divider sx={{ marginY: 2 }} />
-
-                        <ListItem>
-                            <ListItemButton component={Link} href="/precos">
-                                <ListItemIcon>
-                                    <AttachMoneyIcon />
-                                </ListItemIcon>
-                                <ListItemText primary="Preços" />
-                            </ListItemButton>
-                        </ListItem>
-
-                        <ListItem>
-                            <ListItemButton component={Link} href="/payment">
-                                <ListItemIcon>
-                                    <ShoppingCartIcon />
-                                </ListItemIcon>
-                                <ListItemText primary="Comprar" />
-                            </ListItemButton>
-                        </ListItem>
-                    </List>
-
-                    <Divider sx={{ marginY: 2 }} />
-
-                </Box>
-            </Drawer>
-        </nav>
-    );
+          <Box sx={{ px: 2 }}>
+            <Link
+              href="/payment"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                padding: '12px 16px',
+                borderRadius: '999px',
+                backgroundColor: '#0a0a0b',
+                color: '#ffffff',
+                textDecoration: 'none',
+                fontWeight: 600,
+                fontSize: '0.9rem',
+              }}
+            >
+              <ShoppingCartIcon sx={{ fontSize: 18 }} />
+              <span>Comprar</span>
+            </Link>
+          </Box>
+        </Box>
+      </Drawer>
+    </nav>
+  );
 };
 
 export default Navbar;

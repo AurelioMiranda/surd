@@ -1,112 +1,122 @@
 .container {
-    max-width: 1100px;
-    margin: 40px auto;
-    padding: 0 1.5rem;
-    animation: fadeIn 0.8s ease-in-out;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px 24px 24px;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+.header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.kicker {
+  display: inline-block;
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #16a34a;
+  margin-bottom: 12px;
 }
 
 .title {
-    font-size: 3rem;
-    text-align: center;
-    margin-bottom: 50px;
-    font-weight: 800;
-    color: #1a1a1a;
-}
-
-.title::after {
-    content: '';
-    display: block;
-    width: 60px;
-    height: 5px;
-    background: #2e7d32;
-    margin: 15px auto;
-    border-radius: 10px;
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  color: #0a0a0b;
+  margin: 0;
 }
 
 .categorySection {
-    margin-bottom: 60px;
+  margin-bottom: 48px;
 }
 
 .categoryTitle {
-    font-size: 1.8rem;
-    color: #333;
-    margin-bottom: 25px;
-    font-weight: 700;
-    padding-left: 15px;
-    border-left: 4px solid #2e7d32;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #0a0a0b;
+  margin: 0 0 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-/* Grid Layout for Desktop */
+.categoryTitle::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background-color: #16a34a;
+  flex-shrink: 0;
+}
+
 .priceGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    gap: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
 }
 
 .imageCard {
-    background: white;
-    padding: 15px;
-    border-radius: 16px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    border: 1px solid #eee;
-    transition: all 0.3s ease;
-    display: flex;
-    flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 4px 20px rgba(10, 10, 11, 0.03);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .imageCard:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
-    border-color: #2e7d32;
+  transform: translateY(-4px);
+  border-color: #0a0a0b;
+  box-shadow: 0 14px 34px rgba(10, 10, 11, 0.07);
 }
 
 .precoImage {
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+  border: 1px solid #f4f4f5;
 }
 
 .imageCaption {
-    font-size: 0.95rem;
-    color: #777;
-    margin-top: 15px;
-    text-align: center;
-    font-style: italic;
+  margin: 14px 4px 2px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #52525b;
+  text-align: center;
 }
 
-/* Delivery Info - Styled like a Commitment Box */
 .deliveryInfo {
-    margin-top: 80px;
-    padding: 40px;
-    background: linear-gradient(135deg, #ffffff 0%, #f4fcf4 100%);
-    border: 1px dashed #2e7d32;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0 10px 30px rgba(46, 125, 50, 0.05);
+  background-color: #0a0a0b;
+  color: #e4e4e7;
+  border-radius: 20px;
+  padding: 28px 34px;
+  border: 1px solid #27272a;
+  margin-top: 40px;
+  text-align: center;
 }
 
 .deliveryInfo p {
-    font-size: 1.2rem;
-    color: #444;
-    line-height: 1.6;
-    max-width: 800px;
-    margin: 0 auto;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .deliveryInfo strong {
-    color: #2e7d32;
-    font-weight: 800;
+  color: #4ade80;
 }
 
-/* Mobile Adjustments */
-@media (max-width: 768px) {
-    .priceGrid {
-        grid-template-columns: 1fr;
-    }
-    .title { font-size: 2.2rem; }
+@media (max-width: 640px) {
+  .container {
+    padding: 40px 16px 24px;
+  }
+
+  .priceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .deliveryInfo {
+    padding: 22px 20px;
+  }
 }

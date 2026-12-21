@@ -1,143 +1,183 @@
 .container {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 0 1.5rem;
-    animation: fadeIn 0.8s ease-in-out;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 56px 24px 24px;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.kicker {
+  display: inline-block;
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #16a34a;
+  margin-bottom: 12px;
 }
 
 .title {
-    font-size: 3rem;
-    text-align: center;
-    margin-bottom: 50px;
-    font-weight: 800;
-    color: #1a1a1a;
-    letter-spacing: -1px;
+  font-size: clamp(2.4rem, 4.5vw, 3.3rem);
+  font-weight: 700;
+  color: #0a0a0b;
+  margin: 0;
 }
 
-/* Signature Green Underline */
-.title::after {
-    content: '';
-    display: block;
-    width: 60px;
-    height: 5px;
-    background: #2e7d32;
-    margin: 15px auto;
-    border-radius: 10px;
+.faqSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .questionBlock {
-    background-color: #fff;
-    padding: 30px;
-    border-radius: 16px;
-    margin-bottom: 25px;
-    border: 1px solid #eee;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-    transition: all 0.3s ease;
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 20px;
+  padding: 30px 32px;
+  box-shadow: 0 4px 20px rgba(10, 10, 11, 0.03);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .questionBlock:hover {
-    transform: translateX(5px);
-    border-left: 6px solid #2e7d32;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+  border-color: #d4d4d8;
+  box-shadow: 0 12px 30px rgba(10, 10, 11, 0.06);
+}
+
+.questionHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.questionIndex {
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #16a34a;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
 }
 
 .question {
-    font-size: 1.5rem;
-    color: #1a1a1a;
-    margin-bottom: 12px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-/* Small question mark icon */
-.question::before {
-    content: '?';
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    background: #e9ffe9;
-    color: #2e7d32;
-    border-radius: 50%;
-    font-size: 0.9rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0a0a0b;
+  margin: 0;
 }
 
 .answer {
-    font-size: 1.1rem;
-    color: #555;
-    line-height: 1.7;
+  font-size: 1rem;
+  line-height: 1.72;
+  color: #52525b;
+  margin: 0;
 }
 
 .answer a {
-    color: #2e7d32;
-    font-weight: 700;
-    text-decoration: none;
-    border-bottom: 2px solid transparent;
-    transition: 0.3s;
+  color: #0a0a0b;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid #16a34a;
+  padding-bottom: 1px;
+  transition: color 0.2s ease;
 }
 
 .answer a:hover {
-    border-bottom: 2px solid #2e7d32;
+  color: #16a34a;
 }
 
-/* List Styling */
-.stepsList, .tattooList {
-    margin-top: 20px;
-    padding-left: 20px;
-    list-style: none;
+.tattooList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
-.stepsList li, .tattooList li {
-    position: relative;
-    margin-bottom: 15px;
-    padding-left: 30px;
-    font-size: 1.1rem;
-    color: #555;
-    line-height: 1.6;
+.tattooList li {
+  background-color: #fafafa;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.94rem;
+  color: #27272a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-/* Custom Numbering for Steps */
-.stepsList { counter-reset: step-counter; }
-.stepsList li::before {
-    content: counter(step-counter);
-    counter-increment: step-counter;
-    position: absolute;
-    left: 0;
-    top: 2px;
-    width: 22px;
-    height: 22px;
-    background: #2e7d32;
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.75rem;
-    font-weight: bold;
-}
-
-/* Custom Bullets for Tattoo list */
 .tattooList li::before {
-    content: "✦";
-    position: absolute;
-    left: 0;
-    color: #2e7d32;
-    font-weight: bold;
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: #16a34a;
+  flex-shrink: 0;
 }
 
-/* Sub-steps (Bubble removal) */
+.stepsList {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stepsList li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 42px;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #3f3f46;
+}
+
+.stepsList li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background-color: #0a0a0b;
+  color: #ffffff;
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .subSteps {
-    margin-top: 10px;
-    padding: 15px;
-    background: #f9f9f9;
-    border-radius: 10px;
-    border-left: 3px solid #ccc;
+  margin-top: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #14532d;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 40px 16px 24px;
+  }
+
+  .questionBlock {
+    padding: 22px 20px;
+  }
+
+  .tattooList {
+    grid-template-columns: 1fr;
+  }
 }

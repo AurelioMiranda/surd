@@ -1,210 +1,273 @@
 .container {
-    max-width: 1000px;
-    margin: 40px auto;
-    padding: 0 1.5rem;
-    animation: fadeIn 0.8s ease-in-out;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px 24px 24px;
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
+.header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 56px;
+}
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.kicker {
+  display: inline-block;
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #16a34a;
+  margin-bottom: 12px;
 }
 
 .title {
-    font-size: 3rem;
-    text-align: center;
-    margin-bottom: 10px;
-    font-weight: 800;
-    color: #1a1a1a;
-}
-
-.title::after {
-    content: '';
-    display: block;
-    width: 80px;
-    height: 5px;
-    background: #2e7d32;
-    margin: 15px auto;
-    border-radius: 10px;
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  color: #0a0a0b;
+  margin: 0 0 18px 0;
+  line-height: 1.08;
 }
 
 .intro {
-    text-align: center;
-    font-size: 1.25rem;
-    color: #666;
-    max-width: 700px;
-    margin: 0 auto 50px auto;
-    line-height: 1.6;
+  font-size: 1.08rem;
+  line-height: 1.72;
+  color: #52525b;
+  margin: 0;
 }
 
-/* Material Section Cards */
+/* Material Cards */
 .materialSection {
-    background: white;
-    padding: 40px;
-    margin-bottom: 40px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    border: 1px solid #eee;
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    transition: transform 0.3s ease;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 40px;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 24px;
+  padding: 36px;
+  margin-bottom: 28px;
+  box-shadow: 0 4px 24px rgba(10, 10, 11, 0.03);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .materialSection:hover {
-    transform: translateY(-5px);
+  transform: translateY(-3px);
+  border-color: #d4d4d8;
+  box-shadow: 0 14px 36px rgba(10, 10, 11, 0.06);
 }
 
-.materialContent h2 {
-    font-size: 2.2rem;
-    color: #222;
-    margin-bottom: 15px;
+.imageWrapper {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e4e4e7;
+  background-color: #f4f4f5;
+  aspect-ratio: 4 / 3;
 }
 
 .materialImage {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
-    border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
 }
 
-.prosList {
-    list-style: none;
-    padding: 0;
+.materialSection:hover .materialImage {
+  transform: scale(1.03);
+}
+
+.materialContent h2 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #0a0a0b;
+  margin: 0 0 12px 0;
+}
+
+.materialContent p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #52525b;
+  margin: 0 0 22px 0;
+}
+
+.listsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.listBlock h3 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #71717a;
+  margin: 0 0 10px 0;
+}
+
+.prosList,
+.consList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prosList li,
+.consList li {
+  font-size: 0.94rem;
+  color: #27272a;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 .prosList li::before {
-    content: "✓";
-    color: #2e7d32;
-    font-weight: bold;
-    margin-right: 10px;
-}
-
-.consList {
-    list-style: none;
-    padding: 0;
+  content: '✓';
+  color: #16a34a;
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
 .consList li::before {
-    content: "✕";
-    color: #d32f2f;
-    font-weight: bold;
-    margin-right: 10px;
+  content: '–';
+  color: #a1a1aa;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Comparison Table */
+.comparisonTable {
+  background-color: #0a0a0b;
+  color: #fafafa;
+  border-radius: 24px;
+  padding: 40px;
+  margin: 40px 0;
+  border: 1px solid #27272a;
+}
+
+.comparisonTable h2 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 24px 0;
 }
 
 .tableWrapper {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    margin-top: 20px;
-    border-radius: 10px;
-    border: 1px solid #eee;
+  overflow-x: auto;
 }
 
 .tableComparison {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 500px;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tableComparison th,
+.tableComparison td {
+  padding: 16px 18px;
+  border-bottom: 1px solid #27272a;
+  font-size: 0.96rem;
 }
 
 .tableComparison th {
-    background: #2e7d32;
-    color: white;
-    padding: 15px 10px;
-    font-size: 1rem;
-    white-space: nowrap;
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #4ade80;
 }
 
 .tableComparison td {
-    padding: 12px 8px;
-    text-align: center;
-    border-bottom: 1px solid #eee;
-    color: #444;
-    font-size: 0.95rem;
+  color: #e4e4e7;
 }
 
-@media (max-width: 600px) {
-    .comparisonTable {
-        padding: 20px 15px;
-    }
-
-    .tableComparison th,
-    .tableComparison td {
-        font-size: 0.85rem;
-    }
-
-    .tableComparison td:first-child,
-    .tableComparison th:first-child {
-        position: sticky;
-        left: 0;
-        background: white;
-        z-index: 1;
-        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
-    }
-
-    .tableComparison th:first-child {
-        background: #2e7d32;
-    }
+.tableComparison tbody tr:last-child td {
+  border-bottom: none;
 }
 
-/* FAQ Styling */
+.tableComparison tbody tr:hover td {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+/* FAQ Accordion */
 .faq {
-    margin-top: 60px;
-    padding-bottom: 40px;
+  margin-top: 40px;
 }
 
-.faq h2,
-.comparisonTable h2 {
-    font-size: 2rem;
-    margin-bottom: 10px;
-    font-weight: 600;
-    color: #1a1a1a;
+.faq h2 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #0a0a0b;
+  margin: 0 0 20px 0;
 }
 
 .faqDetails {
-    background: white;
-    margin-bottom: 15px;
-    padding: 20px;
-    border-radius: 12px;
-    border: 1px solid #eee;
-    transition: all 0.3s ease;
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .faqDetails[open] {
-    border-left: 5px solid #2e7d32;
+  border-color: #0a0a0b;
+  box-shadow: 0 8px 24px rgba(10, 10, 11, 0.05);
 }
 
 .faqDetails summary {
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: #333;
-    outline: none;
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #0a0a0b;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-/* Desktop Logic: Side-by-Side Materials */
-@media (min-width: 850px) {
-    .materialSection {
-        flex-direction: row;
-        align-items: center;
-    }
+.faqDetails summary::-webkit-details-marker {
+  display: none;
+}
 
-    .materialSection:nth-of-type(even) {
-        flex-direction: row-reverse;
-    }
+.faqDetails summary::after {
+  content: '+';
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: #16a34a;
+  line-height: 1;
+}
 
-    .materialContent {
-        width: 50%;
-    }
+.faqDetails[open] summary::after {
+  content: '−';
+}
 
-    .imageWrapper {
-        width: 50%;
-    }
+.faqDetails p {
+  margin: 14px 0 0 0;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: #52525b;
+}
+
+@media (max-width: 860px) {
+  .materialSection {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .listsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .comparisonTable {
+    padding: 28px 20px;
+  }
 }

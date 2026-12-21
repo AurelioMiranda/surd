@@ -715,7 +715,7 @@ export default function Payment() {
           {/* Size Selection */}
           <div>
             <label className={styles.label_001}>
-              Tamanho {'(cm)'} <span class="material-symbols-outlined" onClick={handleIconClick}>info</span>
+              Tamanho {'(cm)'} <span className="material-symbols-outlined" onClick={handleIconClick}>info</span>
               <select className={styles.select} value={size} onChange={(e) => setSize(e.target.value)}>
                 <option value="">Selecione um tamanho</option>
                 {stickerType && Object.keys(stickerPrices[stickerType]).map((sizeOption) => (
@@ -734,7 +734,7 @@ export default function Payment() {
             {(stickerType == 'instaStickers') &&
               <div>
                 <label className={styles.label_001}>
-                  Quantidade {/*<span class="material-symbols-outlined" title="Se precisar de uma quantidade não listada, envie-nos mensagem diretamente no instagram!">info</span>*/}
+                  Quantidade {/*<span className="material-symbols-outlined" title="Se precisar de uma quantidade não listada, envie-nos mensagem diretamente no instagram!">info</span>*/}
                   <select className={styles.select} value={quantity} onChange={(e) => setQuantity(parseInt(e.target.value, 10))}>
                     <option value="">Selecione a quantidade</option>
                     {stickerQuantities && size && stickerQuantities[stickerType][size]?.map((qty) => (
@@ -767,7 +767,7 @@ export default function Payment() {
           <div>
             {!(stickerType == 'instaStickers') &&
               <label className={styles.label_001}>
-                Quantidade {/*<span class="material-symbols-outlined" title="Se precisar de uma quantidade não listada, envie-nos mensagem diretamente no instagram!">info</span>*/}
+                Quantidade {/*<span className="material-symbols-outlined" title="Se precisar de uma quantidade não listada, envie-nos mensagem diretamente no instagram!">info</span>*/}
                 <select className={styles.select} value={quantity} onChange={(e) => setQuantity(parseInt(e.target.value, 10))}>
                   <option value="">Selecione a quantidade</option>
                   {stickerQuantities && size && stickerQuantities[stickerType][size]?.map((qty) => (
@@ -794,7 +794,7 @@ export default function Payment() {
             {(stickerType == 'instaStickers') &&
               <div>
                 <label className={styles.label_001}>
-                  Tipo de fonte <span class="material-symbols-outlined" onClick={handleFontClick}>info</span>
+                  Tipo de fonte <span className="material-symbols-outlined" onClick={handleFontClick}>info</span>
                   <select className={styles.select} value={chosenFont} onChange={(e) => setChosenFont(e.target.value)} disabled={!size}>
                     <option value="">Selecione uma fonte</option>
                     {((quantity == 1) && size != "15cm/20cm (Preto/Branco Exterior)") &&
@@ -1029,7 +1029,13 @@ export default function Payment() {
 
       {/* User details */}
       {step === 4 && (
-        <form className={styles.containerPayment123} onSubmit={handleNext}>
+        <form
+          className={styles.containerPayment123}
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleNext();
+          }}
+        >
           <h2 className={styles.titleXYZ}>Informação de envio</h2>
 
           <div className={styles.sectionEfrgt5}>
